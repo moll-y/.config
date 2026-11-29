@@ -214,6 +214,9 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
     # Special key to take a screenshot with grim
     bindsym Print exec grim
+    # Fn+F6: select a region, copy it to the clipboard. The laptop sends Super+Shift + the
+    # physical QWERTY "S" key (keycode 39), which is "O" in Dvorak, so bind the key position.
+    bindcode $mod+Shift+39 exec grim -g "$(slurp)" - | wl-copy
 
 bar {
   swaybar_command waybar
@@ -233,5 +236,15 @@ seat seat0 xcursor_theme default 18
 
 default_border none
 default_floating_border none
+
+# Title bars (stacking/tabbed layouts): see-through, no borders, cyan text (alacritty's cyan)
+font pango:JetBrainsMono Nerd Font Bold 10
+titlebar_padding 8 4
+titlebar_border_thickness 0
+# class                 border     background text     indicator  child_border
+client.focused          #00000000  #000000bf  #ffc107  #00000000  #00000000
+client.focused_inactive #00000000  #000000bf  #ffffff  #00000000  #00000000
+client.unfocused        #00000000  #000000bf  #ffffff  #00000000  #00000000
+client.urgent           #00000000  #ff436580  #ffffff  #00000000  #00000000
 
 include /etc/sway/config.d/*
