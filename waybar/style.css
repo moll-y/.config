@@ -12,7 +12,7 @@ window#waybar {
 }
 
 #workspaces {
-	background-color: rgba(0, 0, 0, 0.7);
+	background-color: rgba(0, 0, 0, 0.75); /* same as alacritty opacity */
 }
 
 #workspaces button {
@@ -32,7 +32,7 @@ window#waybar {
 }
 
 #workspaces button.focused {
-	color: #ff4365; /* only the kanji color changes (pink) */
+	color: #ffc107; /* only the kanji color changes (yellow) */
 }
 
 #workspaces button:hover {
@@ -41,7 +41,7 @@ window#waybar {
 	color: #00cccc; /* cyan under the mouse (the others are white, the current one pink) */
 }
 
-#pulseaudio, #cpu, #memory, #clock {
+#pulseaudio, #cpu, #memory, #custom-fan, #clock {
 	padding-left: 6px;
 	padding-right: 6px;
 	color: black;
@@ -71,6 +71,11 @@ window#waybar {
 	background: #e5a30b;
 }
 
+/* fan level: between the memory yellow and the clock orange */
+#custom-fan {
+	background: #e5880b;
+}
+
 #clock {
 	background: #e56d0b;
 }
@@ -86,7 +91,7 @@ window#waybar {
 }
 
 /* Arrows between the right-side blocks: fg = the block on its right, bg = the block on its left */
-#custom-claude-arrow, #custom-claude-arrow2, #custom-arrow3, #custom-arrow4, #custom-arrow5 {
+#custom-claude-arrow, #custom-claude-arrow2, #custom-arrow3, #custom-arrow4, #custom-arrow5, #custom-arrow6 {
 	font-size: 22px; /* tall enough to fill the bar height */
 	padding: 0;
 }
@@ -94,4 +99,5 @@ window#waybar {
 #custom-claude-arrow2 { color: #9bd40b; background: #ff4365; }
 #custom-arrow3 { color: #e1e50b; background: #9bd40b; }
 #custom-arrow4 { color: #e5a30b; background: #e1e50b; }
-#custom-arrow5 { color: #e56d0b; background: #e5a30b; }
+#custom-arrow6 { color: #e5880b; background: #e5a30b; }
+#custom-arrow5 { color: #e56d0b; background: #e5880b; }

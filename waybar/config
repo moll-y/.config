@@ -7,11 +7,19 @@
 	"margin-right": 2,
 	"margin-top": 2,
 	"margin-bottom": 2,
-	"modules-right": ["custom/claude-arrow", "custom/claude", "custom/claude-arrow2", "pulseaudio", "custom/arrow3", "cpu", "custom/arrow4", "memory", "custom/arrow5", "clock"],
+	"modules-right": ["custom/claude-arrow", "custom/claude", "custom/claude-arrow2", "pulseaudio", "custom/arrow3", "cpu", "custom/arrow4", "memory", "custom/arrow6", "custom/fan", "custom/arrow5", "clock"],
 	// Powerline arrows (U+E0B2) between the right-side blocks; colors in style.css
 	"custom/arrow3": { "format": "", "tooltip": false },
 	"custom/arrow4": { "format": "", "tooltip": false },
 	"custom/arrow5": { "format": "", "tooltip": false },
+	"custom/arrow6": { "format": "", "tooltip": false },
+	// Fan level set with Fn+F5: Q(uiet) / B(alanced) / P(erformance), read from the kernel every second
+	"custom/fan": {
+		"exec": "cut -c1 /sys/firmware/acpi/platform_profile | tr a-z A-Z",
+		"format": "F {}",
+		"interval": 1,
+		"tooltip": false
+	},
 	"sway/workspaces": {
 		"format": "{icon}",
 		"format-icons": {
