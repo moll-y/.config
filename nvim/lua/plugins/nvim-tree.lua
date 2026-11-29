@@ -27,7 +27,11 @@ return {
 				},
 			},
 		},
-		filters = { custom = { "^.git$" } },
+		filters = {
+			custom = { "^.git$" },
+			-- always show the personal planning links, which git ignores (Lua patterns on the full path)
+			exclude = { "/%.ai$", "/%.ai/", "/CLAUDE%.local%.md$" },
+		},
 		update_focused_file = { enable = true }, -- follow the current file
 		on_attach = function(bufnr)
 			require("nvim-tree.api").config.mappings.default_on_attach(bufnr)

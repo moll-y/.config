@@ -56,3 +56,24 @@ vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
 	pattern = "term://*",
 	command = "startinsert",
 })
+-- Terminals (Claude) get the same line numbers as files (nvim turns them off in terminals by default),
+-- so in normal mode (Ctrl-\ Ctrl-n) you can jump with 12k, 5j, etc.
+vim.api.nvim_create_autocmd("TermOpen", {
+	callback = function()
+		vim.wo.number = true
+		vim.wo.relativenumber = true
+	end,
+})
+
+-- Swap files left behind by a reboot/crash: if the swap holds no unsaved changes and the nvim that
+-- owned it is gone, delete it silently. With unsaved changes (dirty), the normal prompt still shows,
+-- so you can (R)ecover them.
+vim.api.nvim_create_autocmd("SwapExists", {
+	callback = function()
+		local info = vim.fn.swapinfo(vim.v.swapname)
+		local alive = info.pid and info.pid > 0 and vim.uv.kill(info.pid, 0) == 0
+		if info.dirty == 0 and not alive then
+			vim.v.swapchoice = "d"
+		end
+	end,
+})
